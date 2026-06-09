@@ -1,0 +1,6 @@
+ping google.com -n l >g.txt
+type g.txt
+findstr "Reply" g.txt
+findstr "Reply: g.txt > google.txt
+for /f %j in (google.txt) do set i=%j
+set i= Reply

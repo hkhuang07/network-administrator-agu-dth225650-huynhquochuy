@@ -1,0 +1,106 @@
+Tóm tắt ngắn gọn nhưng chi tiết đầy đủ nhất có thể thành các ý cho tôi nội dung Chương này thành các ý để trình bày vào Slide Power point
+
+Nội dung cần trình bày:
+3.	THIẾT KẾ KIẾN TRÚC VÀ CẤU TRÚC MẠNG
+3.1	Mô hình kiến trúc mạng
+Kiến trúc mạng được xây dựng theo mô hình Core-Access (Lõi-Truy cập), rất phù hợp cho các tòa nhà đa tầng (6 tầng và 1 tầng hầm), giúp tăng khả năng quản lý, hiệu suất và dễ dàng mở rộng, đáp ứng 1000 host
+3.1.1	Mô hình Core-Access
+Lớp Lõi (Core Layer) bao gồm Core Switch Layer 3 và Router WAN/Edge (Router cân bằng tải). Có chức năng chính giúp định tuyến tốc độ cao giữa các VLAN (Inter-VLAN Routing) và kết nối ra Internet thông qua Router. Đảm bảo hiệu suất truyền tải chung cho toàn bộ mạng.
+.Lớp Truy cập (Access Layer) bao gồm 7 Access Switch (1 cho mỗi tầng hoạt động từ tầng 1 đến tầng 6 và 1 cho tầng hầm).Có chức năng chính kết nối trực tiếp với các thiết bị đầu cuối (1000 Host) và các thiết bị khác như camera, máy chiếu, máy in, ... Cung cấp các dịch vụ cơ bản như VLAN Tagging (802.1Q), Port Security, và có thể là PoE (nếu cần cho điện thoại IP/Access Point không dây). 
+3.1.2	Ví trí đặt thiết bị (Phòng Server và các tầng)
+Phòng Server hay Tầng Quản trị có vị trí lý tưởng là tầng giữa  Tầng 3 hoặc Tầng 4 hoặc tầng dưới Tầng 1 để đảm bảo độ dài cáp đồng trục (Copper Cabling) ngắn nhất. Phòng này chứa các thiết bị quan trọng thiết yếu là Server cài các dịch vụ DC/DNS/DHCP  trong mô trường mô phỏng đây là Windows 2000 Server. Ngoài ra là các thiết bị như Core Swirch Layer 3, Router WAN (Router cân bằng tải 3 đường FTTH), Thiết bị bảo mật (Firewall), cammeras… 
+Các Tầng Truy cập (Access Layer - Tầng 1 đến Tầng 6 và Tầng Hầm) mỗi tầng sẽ có một Access Switch đặt trong tủ mạng (Wiring Closet/IDF - Intermediate Distribution Frame) tại vị trí trung tâm của mặt sàn (diện tích 20m x 30m) để giảm thiểu độ dài cáp đồng tối đa 100m đến các Host. Các IDF này sẽ được kết nối về Core Switch ở Phòng Server bằng cáp quang (Fiber Optic) để đảm bảo băng thông và khoảng cách vượt quá 100m.
+3.2	Lựa chọn và kết nối thiết bị
+Việc lựa chọn thiết bị phải đảm bảo hiệu suất cho 1000+ Host, khả năng xử lý định tuyến/cân bằng tải, và khả năng mở rộng trong tương lai..
+3.2.1	Core Switch (yêu cầu Layer 3 cho Inter VLAN Routing)
+Bên dưới là bảng các Core Swich kết nối và chức năng
+Bảng  2: Thông số và chức năng Core Switch
+Thông số	Giá trị và lý do sử dụng	Chi phí ước tính
+Loại thiết bị	Switch Layer 3 Managed (Quản lý)	15.000.000 VND
+Cổng kết nối	48 cổng x Gigabit Enthernet (10/100/1000 Mbps)	Đảm bảo băng thông cho 6 Access Switch (6 x1 Gbps) và kết nối tốc độ cao đến Router/Server/Firewall.
+Dành cho kết nối đến Router WAN, Server, và dự phòng, cung cấp băng thông lớn hơn 1Gbps cho đường trục (Backbone).
+Uplink	4 x 10 Gigabit SFP+	
+Chức năng chính	Inter-VLAN Routing bắt buộc để các VLAN (184,185,186,…191) có thể giao tiếp. Hỗ trợ các giao thức định tuyến (như OSPF/EIGRP/Static).	
+
+3.2.2	Access Switch (36 Switch cho 6 tầng 1 Hầm)
+Do 1000 Host /6 tầng hoạt động tương đương mỗi tầng 167 Host. Mỗi 1 Access Switch 48 cổng chỉ đáp ứng khoảng 40-45 Host/tầng thực tế. Cần ít nhất 4 Access Switch/tầng để đáp ứng 167 Host/tầng (4 x 48 = 192 cổng). Tổng cộng: 6 tầng x 4 Switch/tầng = 24 Switch + 1 Switch tầng hầm + 1 Switch dự phòng .
+Bảng  3:  Thông số và chức năng Access Switch
+Thông số 	Giá trị và Lý do sử dụng	Chi phí ước tính
+Số lượng	25 Switch (6 tầng x 4 Switch + 1 Switch Tầng hầm)	125.000.000 VND
+(25 x 5.000.000 VND)
+Loại thiết bị	Switch Layer 2 Managed, 48 cổng	Cung cấp đủ mật độ cổng và tính năng L2
+Cổng kết nối	48 cổng x Gigabit Ethernet (10/100/1000 Mbps)	Kết nối trực tiếp Host (PC, Camera, AP) của tầng
+Uplink	2 x 1 Gigabit SFP	Kết nối Core Switch bằng cáp quang (Fiber Optic) cho đường trục
+Chức năng chính	Hỗ trợ VLAN Tagging (802.1Q). Port Sercurity (bảo mật cổng). QoS (chất lượng dịch vụ).	
+
+3.2.3	Router WLAN (Hỗ trợ cổng WAN và Load Balancing)
+Bảng  4: Thông số và chức năng Router WLAN
+Thông số	Giá trị và Lý do sử dụng	Chi phí ước tính
+Loại thiết bị	Router Cân bằng tải (Load Balancing)	8.000.000 VND
+Cổng WAN	Tối thiểu 3 cổng Gigabit WAN	Kết nối 3 thuê bao FTTH (VNPT, Viettel, FPT).
+Kết nối với Core Switch
+
+Cổng LAN/Core	1 cổng Gigabit LAN (kết nói đến Core Swirch)	
+Chức năng chính	Load Balancing nhắm phân phối lưu lượng ra 3 đường truyền. 
+Failover nhằm đảm bảo Internet liên tục khi 1 hoặc 2 đường bị ngắt.	
+
+3.2.4	Server (Windows Server OS)
+Bảng  5: Thông số Windows Server 2000
+Thông số	Giá trị và Lý do sử dụng	Chi phí ước tính
+OS	Windows 2000 Server	Theo yêu cầu đồ án (Chạy AD, DNS, DHCP, Web Service IIS)
+Cần IP tĩnh và được bảo mật
+Kết nối trực tiếp đến Core Switch
+Vị trí	Đặt trọng VLAN Management (192.168.184.x)	
+Kết nối	1 cổng Gigabit LAN (kết nói đến Core Swirch)	
+
+
+
+
+
+
+
+
+Yêu cầu Đồ Án:
+Thiết kế và cài đặt mạng LAN 
+Một doanh nghiệp hoạt động trong tòa nhà cao 6 tầng (1 	tầng hầm dùng làm bãi xe, 6 tầng hoạt động chính thức). Diện tích sàn của mỗi tầng là 20 x 30 = 600 m2.
+Doanh nghiệp có tổng cộng 1000 host.
+Để đảm bảo trong việc sử dụng Internet, doanh nghiệp đã sử dụng 3 thuê bao FTTH của 3 nhà cung cấp dịch vụ khác nhau là VNPT, Viettel và FPT.
+Hãy thiết kế và cài đặt mạng theo yêu cầu sau:
+- Xây dựng mạng nhỏ nhất đáp ứng yêu cầu trên. Trong đó, STT_SV (theo danh sách lớp) là mạng mà sinh viên phải xây dựng.
+- Tên domain: <Viết tắt họ, chữ lót, tên của SV> .com (ví dụ: Huỳnh Quốc Huy hqhuy.com)
+- Mạng được triển khai theo mô hình Client/ Server. Các dịch vụ trên server cần phải triển khai là: DNS, DHCP, Web Server.
+- Viết Script để chấm công cho nhân viên. Thông tin cần lưu giữ: thời điểm đăng nhập, số phút đã sử dụng.
+- Viết Sript để kiểm tra xem máy tính có còn đang hoạt động hay không?
+Lưu ý: 
+Yêu cầu trình bày rõ các nội dung về 
+- Sơ đồ logic (tương tự như hình cung cấp nhưng áp dụng vào đồ án (toàn nhà có 6 tầng hoạt động 1 hầm)
+- Sơ đồ vật lý toàn nhà (tương tự như hình cung cấp nhưng áp dụng vào đồ án (toàn nhà có 6 tầng hoạt động 1 hầm)
+- Các kết nối các thiết bị trong mạng theo các VLAN từng tầng
+- Chi phí các mô hình mạng, các thiết bị, loại thiết bị, thông số vật lý (Đặt biệt đối với cáp quang cần biết thông số vật lý , chi phí trên thị trường, và tương tự với các thiết bị khác... trình bày chi tiết nhất có thể)
+
+
+Các thông tin tham khảo
+Subnet và IP:
+Subnet Mask: > 1000 host 
+	=> 2^10 = 1024 dư 24 máy 
+	=> 24 thiết bị khác, camera, máy chiếu...
+	=> không đủ để mở rộng quy mô sau này 
+	=> Mượn thêm 1 bit = 2^11  
+	=> Subnet mask: 1111 1111.1111 1111.1111 1000.0000 0000
+	==> Subnet mask: 255.255.248.0 (21)
+Địa chỉ mạng thứ: (STT_SV: 24) : 192.168.184.___/21 ?
+Địa chỉ Broadcast: 192.168.184.255/21 ?
+Địa chỉ sử dụng được: ___.___.___.___/21 - ___.___.___.___/21
+Thiết kế:
+- Thiết bị:
+	+ 25 Access Switch (1 Switch cho tầng hầm + 4 switch cho 6 tầng)
+	+ 1 Core Switch
+	+ 1 Router
+	+ 1 Server
+- Kết nối:
+	+ Các thiết bị ở mỗi tầng kết nối với Access Switch tương ứng.
+	+ 25 Access Switch kết nối với Core Switch.
+	+ Core Switch kết nối với Server
+	+ Server kết nối  đến Router.
+	+ Router kết nối với Internet.
+

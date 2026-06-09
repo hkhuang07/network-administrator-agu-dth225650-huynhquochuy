@@ -1,0 +1,44 @@
+@echo off 
+rem ToInt
+set var=13145
+set /A var=%var% + 5
+echo %var%
+echo +--------------------------------------------+
+rem left string
+set str=Helloworld 
+echo %str% 
+set str=%str:~0,5% 
+echo %str%
+echo +--------------------------------------------+
+rem right string
+set str=This message needs changed. 
+echo %str% 
+set str=%str:~-8% 
+echo %str%
+echo +--------------------------------------------+
+rem remove 
+set str=Batch scripts is easy. It is really easy. 
+echo %str% 
+set str=%str:is=% 
+echo %str%
+echo +--------------------------------------------+
+rem Remove head,tail
+set str=Batch scripts is easy. It is really easy 
+echo %str% 
+set str=%str:~1,-1% 
+echo %str%
+echo +--------------------------------------------+
+rem deletespace
+set str=This string    has    a  lot  of spaces 
+echo %str% 
+set str=%str:=% 
+echo %str%
+echo +--------------------------------------------+
+rem replace string
+set str=This message needs changed. 
+echo %str% 
+set str=%str:needs=has% 
+echo %str%
+
+
+

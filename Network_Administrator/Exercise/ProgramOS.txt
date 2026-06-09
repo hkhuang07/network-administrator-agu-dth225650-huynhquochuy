@@ -1,0 +1,16 @@
+@Echo OFF
+@Echo ---1.LogOff---
+@Echo ---2.Shutdown---
+@Echo ---3.Restart---
+:INPUT
+set /p otp= Enter yout option:
+if %otp% EQU 1 goto LOGOFF
+if %otp% EQU 2 goto SHUTDOWN
+if %otp% EQU 3 goto RESTART
+Goto INPUT
+:LOFOFF
+logoff /n
+:SHUTDOWN
+shutdown /l /t:00 /c
+:RESTART
+shutdown /l /r /t:00 /c

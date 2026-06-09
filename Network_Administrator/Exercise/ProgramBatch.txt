@@ -1,0 +1,60 @@
+@Echo OFF
+@Echo ===1.To Int ===
+@Echo ===2.Left String ===
+@Echo ===3.Right String ===
+@Echo ===4.Remove==
+@Echo ===5.Remove Head, Tail ===
+@Echo ===6.Delete String ===
+@Echo ===7.RePlace String===
+:LOOP
+set /p otp= -Choose you option:
+if  %otp% EQU 1 Goto RUN1
+if  %otp% EQU 2 Goto RUN2
+if  %otp% EQU 3 Goto RUN3
+if  %otp% EQU 4 Goto RUN4
+if  %otp% EQU 5 Goto RUN5
+if  %otp% EQU 6 Goto RUN6
+if  %otp% EQU 7 Goto RUN7
+Goto LOOP
+RUN1:
+set /p str= -Enter your number string: 
+set /p n= -Enter value plus with:
+set /a var=%str%+%n%
+echo ===String alter to Int: %var% ===
+RUN2:
+set /p str= -Enter your string: 
+echo %str%
+set /p n= -Enter number character to left string:
+set str=%str:~%n%%
+echo ===String alter Left String %str% ===
+RUN3:
+set /p str= -Enter your string: 
+echo %str%
+set /p n= -Enter number character to right string:
+set /a n=%n%*(-1)
+set str=%str:~%n%%
+echo ===String alter Right String %str% ===
+RUN4:
+set /p str= -Enter your string: 
+echo %str%
+set /p char=-Enter character to remove
+set str=%str:%char%=%
+echo ===String alter Remove %char% character : %str% ===
+RUN5:
+set /p str= -Enter your string: 
+echo %str%
+set str=%str:~1,-1%
+echo ===String alter Remove Head,Tail: %str% ===
+RUN6:
+set /p str= -Enter your string: 
+echo %str%
+set str=%str:=%
+echo ===String alter Delete: %str% ===
+RUN7:
+set /p str= -Enter your string: 
+echo %str%
+set str=%str:needs=has%
+echo ===String alter Replace: %str% ===
+
+
+

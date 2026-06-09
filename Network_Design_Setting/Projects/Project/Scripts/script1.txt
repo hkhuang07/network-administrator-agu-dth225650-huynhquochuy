@@ -1,0 +1,34 @@
+echo %USERNAME% dang nhap thanh cong vao may %COMPUTERNAME% luc "%time%" vao "%Date%" >> \\bnmhuy\Scripts\ChamCong\chamcong.txt
+::Lay gio, phut
+	for /f "tokens=1,2 delims=:" %%i in ('time /t') do (
+		Set gio=%%i
+		set phut=%%j
+	)
+if "%gio:~0,1%" EQU "0" set gio=%gio:~-1%
+
+::Rang buoc kieu 2:30p
+	if "%phut:~-1%" EQU "a" set /a phut = %phut:~0,2%
+	if "%phut:~-1%" EQU "p" (
+		set /a phut = %phut:~0,2%
+		set /a gio=%gio%+12
+	)
+
+::Rang buoc kieu 2:30 PM
+	if "%phut:~-2%" EQU "AM" set /a phut = %phut:~0,2%
+	if "%phut:~-2%" EQU "PM" (
+		set /a phut = %phut:~0,2%
+		set /a gio=%gio%+12
+	)
+
+::Lay ngay/thang/nam
+	for /f "tokens=2" %%i in ('date /t') do set ngay=%%i
+	echo %ngay% > \\bnmhuy\Scripts\DuLieu\ngaydn%USERNAME%.txt
+	for /f "tokens=1,2,3 delims=/" %%i in ("%ngay%") do (
+		Set ngay=%%j
+		set thang=%%i
+		set nam=%%k
+	)
+
+	set /a phut = %phut% + %gio%*60 + %ngay%*24*60 + %thang%*30*24*60 + %nam%*360*24*60
+
+echo %phut% >  \\bnmhuy\Scripts\DuLieu\%USERNAME%.txt

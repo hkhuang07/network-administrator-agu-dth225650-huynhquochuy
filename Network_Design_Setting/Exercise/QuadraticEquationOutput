@@ -1,0 +1,25 @@
+QuadraticEquation
+Program to solve the quadratic equation: ax2 + bx + c=0
+Enter a (a is not 0):2
+Enter b:2
+Enter c:1
+Delta=-4
+The equation has no real roots.
+
+D:\Study\Network_Administrator\Network_Design_Setting\ExerciseQuadraticEquation
+Program to solve the quadratic equation: ax2 + bx + c=0
+Enter a (a is not 0):2
+Enter b:4
+Enter c:1
+Delta=8
+The equation has two distinct real roots.
+x1 = -0.29
+x2 = -1.7
+
+D:\Study\Network_Administrator\Network_Design_Setting\ExerciseQuadraticEquation
+Program to solve the quadratic equation: ax2 + bx + c=0
+Enter a (a is not 0):1
+Enter b:2
+Enter c:1
+Delta=0
+The equation has a double root: x1 = x2 = -1.0

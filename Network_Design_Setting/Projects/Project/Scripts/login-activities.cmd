@@ -1,0 +1,99 @@
+@ECHO OFF
+SETLOCAL ENABLEDELAYEDEXPANSION
+
+
+::============GLOBAL VARIABLE============
+
+SET TEN_USER=%USERNAME%
+SET TEN_MAY=%COMPUTERNAME%
+SET DIA_CHI_SERVER=\\192.168.184.2
+SET THU_MUC_TAM=C:\Temp
+
+SET FILE_PHUT_BAT_DAU=%THU_MUC_TAM%\PHUT_BAT_DAU_%TEN_USER%.log
+SET FILE_NGAY_GOC=%THU_MUC_TAM%\NGAY_GIO_GOC_%TEN_USER%.log
+
+SET THU_MUC_ONLINE_SHARE=Sessions
+SET DUONG_DAN_ONLINE_SHARE=%DIA_CHI_SERVER%\%THU_MUC_ONLINE_SHARE%
+
+SET FILE_ONLINE_PRESENCE=%DUONG_DAN_ONLINE_SHARE%\!TEN_MAY!_!TEN_USER!.txt
+
+::============LOG INFORMATION============
+
+IF NOT EXIST "%THU_MUC_TAM%" (
+    MD "%THU_MUC_TAM%"
+    ECHO Tao moi thanh cong thu muc %THU_MUC_TAM%
+)
+FOR /F "tokens=1,2,3" %%A IN ('TIME /T') DO (
+    SET GIO_PHUT_CHUOI=%%A
+    SET AM_PM=%%C
+)
+ECHO Chuoi gio-phut: %GIO_PHUT_CHUOI%
+ECHO Thoi gian AM-PM: %AM_PM%
+
+
+FOR /F "tokens=1,2 delims=:" %%H IN ("%GIO_PHUT_CHUOI%") DO (
+    SET GIO_GOC=%%H
+    SET PHUT_GOC=%%I
+)
+IF DEFINED PHUT_GOC SET PHUT_GOC=%PHUT_GOC:~0,2%
+ECHO Gio goc: %GIO_GOC%
+ECHO Phut goc: %PHUT_GOC%
+
+IF "%GIO_GOC:~0,1%" EQU " " SET GIO_GOC=%GIO_GOC:~1,1%
+IF "%GIO_GOC:~0,1%" EQU "0" SET GIO_GOC=%GIO_GOC:~1,1%
+ECHO Gio goc chuan hoa: %GIO_GOC%
+
+IF /I "!AM_PM!" EQU "PM" IF NOT "!GIO_GOC!" EQU "12" SET /A GIO_GOC=!GIO_GOC!+12
+IF /I "!AM_PM!" EQU "AM" IF "!GIO_GOC!" EQU "12" SET GIO_GOC=0
+
+SET /A PHUT_TRONG_NGAY = %GIO_GOC%*60 + %PHUT_GOC%
+ECHO So phut trong ngay: %PHUT_TRONG_NGAY%
+
+FOR /F "tokens=2" %%S IN ('DATE /T') DO (
+    SET CHUOI_NGAY_THANG=%%S
+)
+ECHO Chuoi ngay thang: %CHUOI_NGAY_THANG%
+
+SET THANG=%CHUOI_NGAY_THANG:~0,2%
+SET NGAY=%CHUOI_NGAY_THANG:~3,2%
+SET NAM=%CHUOI_NGAY_THANG:~6,4%
+
+ECHO Thang: %THANG% Ngay: %NGAY% Nam: %NAM%
+
+SET /A TONG_PHUT_NGAY = %NGAY%*24*60 + %THANG%*30*24*60
+ECHO Tong so phut trong ngay: %TONG_PHUT_NGAY%
+
+SET /A TONG_PHUT_BAT_DAU = !TONG_PHUT_NGAY! + !PHUT_TRONG_NGAY!
+ECHO Tong so phut bat dau: %TONG_PHUT_BAT_DAU%
+
+CALL :GHI_PHUT_KHONG_XUONG_DONG !TONG_PHUT_BAT_DAU! "%FILE_PHUT_BAT_DAU%"
+ECHO %DATE% %TIME% > "%FILE_NGAY_GOC%"
+ECHO Ngay %DATE% Gio %TIME% da duoc luu vao File %FILE_NGAY_GOC%
+
+
+::============LOG SESSIONS============
+
+IF EXIST "%DUONG_DAN_ONLINE_SHARE%" (
+    (
+    ECHO TEN_USER: !TEN_USER!
+    ECHO TEN_MAY: !TEN_MAY!
+    ECHO LOGIN_TIME_RAW: %DATE% %TIME%
+    ECHO LOGIN_TOTAL_PHUT: !TONG_PHUT_BAT_DAU!
+    ) > "%FILE_ONLINE_PRESENCE%"
+
+    ECHO Da ghi file log Online: %FILE_ONLINE_PRESENCE%
+
+    IF EXIST "%FILE_ONLINE_PRESENCE%" (
+        ECHO Da ghi nhan trang thai Online thanh cong: %FILE_ONLINE_PRESENCE%
+    ) ELSE (
+        ECHO LOI: Luu log Online that bai. Vui long kiem tra quyen truy cap. >> C:\Temp\Login_Error_Log.txt
+    )
+) ELSE (
+    ECHO LOI: Khong the truy cap duong dan chia se %DUONG_DAN_ONLINE_SHARE%. >> C:\Temp\Login_Error_Log.txt
+)
+
+EXIT /B 0
+
+:GHI_PHUT_KHONG_XUONG_DONG
+ECHO %1>"%2"
+GOTO :EOF

@@ -1,0 +1,8 @@
+@Echo OFF
+set /p k=-Enter exponent of folder:
+set /a i=1
+:LOOP
+md folder%i%
+cd folder %i%
+set i=%i%*%k%
+if %i% LEQ goto LOOP

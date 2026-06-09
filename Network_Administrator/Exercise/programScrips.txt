@@ -1,0 +1,16 @@
+@Echo OFF
+@Echo ---1.Create Folder---
+@Echo ---2.ConvertBase---
+@Echo ---3.Exponent---
+:INPUT
+set /p otp=Enter program to run:
+if %otp% EQU 1 goto CREATEFOLDER
+if %otp% EQU 2 goto CONVERTBASE
+if %otp% EQU 3 goto EXPONENT
+Goto INPUT
+:CREATEFOLDER
+CreateFolder
+:CONVERTBASE
+ConvertBase
+:EXPONENT
+Exponent

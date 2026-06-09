@@ -1,0 +1,21 @@
+set num=%1
+set exponent=%2
+set /a i=0
+set result=0
+:WHILE
+if "%num%" EQU "" Goto DISPLAY
+set temp=%num:~1%
+set /a exponent=%i%
+set /a number=1
+	:EXPONENT
+	if %exponent% EQU 0 Goto ENDEXPONENT
+	set /a number=%number%*%exponent%
+	set /a exponent=%exponent%-1
+	Goto EXPONENT
+:ENDEXPONENT
+set num=%num:~0.-1%
+set /a i=%i%+1
+set /a result=%result%+%temp%*%number%
+Goto WHILE
+:DISPLAY
+Echo Value num = %result%

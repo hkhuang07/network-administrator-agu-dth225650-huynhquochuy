@@ -1,0 +1,54 @@
+@echo off
+::Lay file ngay.txt va phut.txt
+	for /f "usebackq delims=" %%i in ("\\bnmhuy\Scripts\DuLieu\ngaydn%USERNAME%.txt") do set ngaydangnhap=%%i
+echo ngaydangnhap
+	for /f "tokens=1,2,3 delims=/" %%i in ("%ngaydangnhap%") do (
+		Set /a ngaybatdau=%%j
+		set /a thangbatdau=%%i
+		set /a nambatdau=%%k
+	)
+	set /p phutbd= < \\bnmhuy\Scripts\DuLieu\%USERNAME%.txt
+
+::Lay gio, phut hien tai
+	for /f "tokens=1,2 delims=:" %%i in ('time /t') do (
+		Set gio=%%i
+		set phut=%%j
+	)
+if "%gio:~0,1%" EQU "0" set gio=%gio:~-1%
+
+::Rang buoc kieu 2:30p
+	if "%phut:~-1%" EQU "a" set /a phut = %phut:~0,2%
+	if "%phut:~-1%" EQU "p" (
+		set /a phut = %phut:~0,2%
+		set /a gio=%gio%+12
+	)
+
+::Rang buoc kieu 2:30 PM
+	if "%phut:~-2%" EQU "AM" set /a phut = %phut:~0,2%
+	if "%phut:~-2%" EQU "PM" (
+		set /a phut = %phut:~0,2%
+		set /a gio=%gio%+12
+	)
+
+::Lay ngay/thang/nam
+	for /f "tokens=2" %%i in ('date /t') do set ngay=%%i
+	for /f "tokens=1,2,3 delims=/" %%i in ("%ngay%") do (
+		Set /a ngay=%%j
+		set /a thang=%%i
+		set /a nam=%%k
+	)
+
+::set /a phut =  8*60 + 1*24*60 + 12*30*24*60 + 2025*360*24*60
+
+set /a phut = %phut% + %gio%*60 + %ngay%*24*60 + %thang%*30*24*60 + %nam%*360*24*60
+
+::Neu ngay bat dau la 31 va ngay ket thuc la 1
+	if %ngaybatdau% EQU 31 if %ngay% EQU 1 set /a phutbd=%phutbd%-24*60
+::Neu ngay bat dau la 31 va ngay ket thuc la 1
+	if %ngaybatdau% EQU 28 if %ngay% EQU 1 set /a phutbd=%phutbd%+2*24*60
+::Neu ngay bat dau la 29 va ngay ket thuc la 1
+	if %ngaybatdau% EQU 29 if %ngay% EQU 1 set /a phutbd=%phutbd%+1*24*60
+
+set /a phutdasudung=%phut%-%phutbd%
+
+echo Nguoi dung %USERNAME% da su dung %phutdasudung% phut >> \\bnmhuy\Scripts\ChamCong\SoPhutSuDung.txt

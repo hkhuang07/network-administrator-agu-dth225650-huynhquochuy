@@ -1,0 +1,12 @@
+:LOOP
+	For /f %%i in ('Time /t') do set time=%%i
+	Set h=%time:~0,2%
+	Set h=%h::=%
+	If %time:~1%==p Set /a h=%h%+12
+	Set m=%time:~-3%
+	Set m=%m:~0,2%
+	Set m=%m::=%
+	Set /a realtime=%h%*60 + %m%
+	If %realtime% GTR 197 shutdown /l /c /t:0
+	Sleep 1
+Goto LOOP

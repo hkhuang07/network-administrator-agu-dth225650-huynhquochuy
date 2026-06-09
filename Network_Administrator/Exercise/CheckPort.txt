@@ -1,0 +1,36 @@
+Bạn có thể sử dụng lệnh sau trong Command Prompt (cmd) để xem danh sách các cổng đang được sử dụng trên máy tính của bạn:
+
+cmd
+Copy code
+netstat -ano
+Giải thích:
+netstat: Hiển thị các kết nối mạng hiện tại.
+
+-a: Hiển thị tất cả các kết nối và cổng đang lắng nghe.
+
+-n: Hiển thị địa chỉ và cổng dưới dạng số (thay vì tên).
+
+-o: Hiển thị Process ID (PID) của tiến trình đang sử dụng cổng.
+
+Lọc theo một cổng cụ thể (ví dụ: 1433 - SQL Server)
+Nếu bạn muốn kiểm tra một cổng cụ thể, dùng:
+
+cmd
+Copy code
+netstat -ano | findstr :1433
+Tìm tiến trình đang chiếm cổng
+Sau khi có PID, bạn có thể tìm tiến trình bằng lệnh:
+
+cmd
+Copy code
+tasklist | findstr <PID>
+Ví dụ, nếu PID là 1234:
+
+cmd
+Copy code
+tasklist | findstr 1234
+Nếu muốn dừng tiến trình đó, dùng:
+
+cmd
+Copy code
+taskkill /PID 1234 /F
